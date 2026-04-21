@@ -1,0 +1,21 @@
+import express from "express";
+import "dotenv/config";
+import sequelize from "./src/config/db.js";
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+
+sequelize.authenticate()
+.then(() => sequelize.sync())
+.then(() => {
+    app.listen(PORT, () => {
+        console.log(`Server is running on http://localhost:${PORT}`);
+        console.log(`Your Database is Connected`);
+        console.log(process.env.DB_USER);
+    });
+})
+
+.catch(err => {
+    console.error('Unable to connect to the database:', err);
+});
